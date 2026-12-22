@@ -26,7 +26,13 @@
     "@type": "NGO",
     "name": "Taqwa Touch Foundation",
     "alternateName": "তাকওয়া টাচ ফাউন্ডেশন",
-    "url": "https://taqwa-touch-foundation.github.io/"
+    "url": "https://taqwa-touch-foundation.github.io/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://taqwa-touch-foundation.github.io/assets/logo-512.png",
+      "width": 512,
+      "height": 512
+    }
   }
 }
 </script>
@@ -44,8 +50,14 @@
 <meta name="twitter:description" content="তাকওয়ার ছোঁয়ায়, বদলে যাক জীবন ও সমাজ — রাস্তাঘাট উন্নয়ন, অসহায়দের সহায়তা ও সামাজিক সেবার কার্যক্রম।" />
 <meta name="twitter:image" content="https://taqwa-touch-foundation.github.io/assets/og-cover.png" />
 
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="assets/logo.svg" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
+<link rel="icon" type="image/png" sizes="180x180" href="assets/favicon-180.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+<meta property="og:image:alt" content="তাকওয়া টাচ ফাউন্ডেশন (TAQWA TOUCH FOUNDATION) লোগো" />
+<meta name="twitter:image:alt" content="তাকওয়া টাচ ফাউন্ডেশন লোগো" />
 
 <link rel="preload" href="assets/fonts/HindSiliguri-Regular.ttf" as="font" type="font/ttf" crossorigin />
 <style>
@@ -62,7 +74,15 @@
   "name": "Taqwa Touch Foundation",
   "alternateName": ["তাকওয়া টাচ ফাউন্ডেশন", "Taqwa Touch Foundation, Golapnogor"],
   "url": "https://taqwa-touch-foundation.github.io/",
-  "logo": "https://taqwa-touch-foundation.github.io/assets/logo.svg",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://taqwa-touch-foundation.github.io/assets/logo-512.png",
+    "contentUrl": "https://taqwa-touch-foundation.github.io/assets/logo-512.png",
+    "width": 512,
+    "height": 512,
+    "caption": "তাকওয়া টাচ ফাউন্ডেশন (TAQWA TOUCH FOUNDATION) লোগো"
+  },
+  "image": "https://taqwa-touch-foundation.github.io/assets/logo-512.png",
   "slogan": "Touch of Taqwa, Change in Life & Society",
   "description": "গোলাপনগর, ভেড়ামারা, কুষ্টিয়ার তরুণদের উদ্যোগে পরিচালিত অলাভজনক সামাজিক সংগঠন। বর্তমানে রাস্তাঘাট উন্নয়ন, গরীব-অসহায়দের সহায়তা, চিকিৎসা সহযোগিতা, পরিচ্ছন্নতা ও সচেতনতা কার্যক্রম চলছে।",
   "foundingDate": "2025",
@@ -357,6 +377,209 @@ footer ul{list-style:none; padding:0; margin:0; display:grid; gap:9px}
   html{scroll-behavior:auto}
 }
 </style>
+<style>
+/* লোগো টাইল + নতুন সদস্য আবেদন ফরম */
+.brand img{border-radius:11px; box-shadow:0 0 0 1px rgba(242,181,68,.42)}
+/* ============ সদস্য আবেদন ফরম — কাগজের ফরমের আদলে (শুধু #joinForm-এর জন্য) ============ */
+#joinForm.paper-form{padding:0; overflow:hidden; position:relative}
+.pf-head{display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:20px 24px;
+  background:linear-gradient(120deg,var(--green-900) 0%,var(--green-800) 55%,var(--green-700) 100%); color:#e8f6f3; position:relative; overflow:hidden}
+.pf-head::after{content:""; position:absolute; right:-60px; top:-90px; width:230px; height:230px; border-radius:50%;
+  border:1px solid rgba(242,181,68,.3); box-shadow:0 0 0 26px rgba(242,181,68,.06), 0 0 0 52px rgba(242,181,68,.035); pointer-events:none}
+.pf-head__logo{width:64px; height:64px; flex:none; border-radius:16px; position:relative; z-index:1;
+  box-shadow:0 0 0 1px rgba(242,181,68,.5), 0 12px 22px -12px rgba(0,0,0,.65)}
+.pf-head__title{flex:1 1 240px; min-width:0; position:relative; z-index:1}
+.pf-head__kicker{font-size:.76rem; letter-spacing:.04em; color:#bfe8e0; display:block}
+.pf-head h3{margin:2px 0 3px; color:#fff; font-size:clamp(1.25rem,2.4vw,1.6rem); font-family:var(--font-head); line-height:1.45}
+.pf-head p{margin:0; font-size:.87rem; color:#c9e8e2; line-height:1.7}
+.pf-head__badge{flex:none; position:relative; z-index:1; font-size:.78rem; font-weight:600; padding:6px 14px; border-radius:999px;
+  background:rgba(242,181,68,.14); color:var(--amber-400); border:1px solid rgba(242,181,68,.38); white-space:nowrap}
+.pf-req{color:#c0392b; font-style:normal; font-weight:700; margin-left:2px}
+.pf-head .pf-req{color:var(--amber-400)}
+
+.pf-body{padding:6px 24px 24px}
+.pf-group{padding-top:18px}
+.pf-group + .pf-group{margin-top:16px; border-top:1px solid var(--line); padding-top:20px}
+.pf-group__title{display:inline-block; margin:0 0 14px; padding:6px 18px; border-radius:999px;
+  background:var(--green-900); color:#fff; font-family:var(--font-body); font-size:.92rem; font-weight:600; line-height:1.7;
+  box-shadow:var(--shadow-sm); letter-spacing:.01em}
+.pf-grid{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:4px 26px}
+.pf-c12{grid-column:span 12}
+.pf-c7{grid-column:span 7}
+.pf-c6{grid-column:span 6}
+.pf-c5{grid-column:span 5}
+
+.pf-field{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; min-width:0}
+.pf-field--stack{flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:4px}
+.pf-label{flex:none; font-weight:600; font-size:.95rem; color:var(--ink-2); line-height:1.7}
+.pf-label--sub{font-weight:500; font-size:.88rem; color:var(--muted)}
+.pf-num{color:var(--amber-500); font-weight:700; margin-right:2px; font-variant-numeric:tabular-nums}
+.pf-input{
+  flex:1 1 8.5rem; min-width:6.5rem; width:100%; border:0; border-bottom:1.5px solid #c9dcd9; border-radius:0;
+  background:transparent; padding:5px 2px 7px; font-family:var(--font-body); font-size:1rem; font-weight:600;
+  color:var(--ink); transition:border-color .2s, box-shadow .2s, background .2s;
+}
+.pf-input::placeholder{color:#a2b6b8; font-weight:400; font-size:.9rem; opacity:1}
+.pf-input:hover{border-bottom-color:#a9c6c2}
+.pf-input:focus{outline:none; border-bottom-color:var(--green-700); box-shadow:0 2px 0 0 rgba(18,144,127,.25);
+  background:linear-gradient(180deg,rgba(18,144,127,0) 55%, rgba(18,144,127,.06) 100%)}
+.pf-input--area{border:1.5px solid var(--line); border-radius:14px; padding:11px 13px; font-weight:500; line-height:1.8;
+  min-height:92px; resize:vertical; background:#fbfdfc}
+.pf-input--area:hover{border-color:#c3dcd8}
+.pf-input--area:focus{border-color:var(--green-600); background:#fff; box-shadow:0 0 0 4px rgba(18,144,127,.12)}
+.pf-input--other{flex:1 1 8rem; max-width:15rem}
+.pf-input[hidden]{display:none}
+.pf-meta{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+.pf-count{font-size:.78rem; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; margin-left:auto}
+.pf-error{flex-basis:100%; margin:1px 0 0; font-size:.81rem; font-weight:500; color:#c0392b; line-height:1.5; display:flex; align-items:center; gap:5px}
+.pf-error:empty{display:none}
+.pf-error::before{content:"!"; flex:none; display:inline-grid; place-items:center; width:1.05em; height:1.05em; border-radius:50%; background:rgba(192,57,43,.12); font-size:.7rem; font-weight:700}
+.pf-error:empty::before{display:none}
+.pf-has-error .pf-input{border-color:#c0392b; background:linear-gradient(180deg,rgba(192,57,43,0) 58%, rgba(192,57,43,.07) 100%)}
+.pf-has-error .pf-input--area{border-color:#c0392b; background:rgba(192,57,43,.03)}
+.pf-shake{animation:pfshake .38s cubic-bezier(.36,.07,.19,.97)}
+@keyframes pfshake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+
+/* জন্ম তারিখ */
+.pf-dob{display:flex; align-items:center; gap:6px; flex:1 1 14rem; min-width:0; flex-wrap:wrap}
+.pf-dob .pf-slash{color:#b7cdca; font-weight:600}
+.pf-seg{flex:0 0 auto; min-width:0; width:3rem; text-align:center; padding-inline:2px}
+.pf-seg--y{width:4.4rem}
+.pf-dob__hint{font-size:.8rem; color:var(--muted); margin-left:2px; flex:none}
+
+/* চেকবক্স / রেডিও */
+.pf-choices{display:flex; flex-wrap:wrap; gap:2px 20px; align-items:center; flex:1 1 15rem; padding-bottom:2px}
+.pf-field--stack .pf-choices{flex:0 0 auto}
+.pf-chk{display:inline-flex; align-items:center; gap:9px; cursor:pointer; font-size:.96rem; font-weight:500; color:var(--ink-2);
+  padding:2px 0; user-select:none; transition:color .2s}
+.pf-chk:hover{color:var(--green-800)}
+.pf-chk input{
+  appearance:none; -webkit-appearance:none; flex:none; margin:0; width:1.24rem; height:1.24rem;
+  border:1.6px solid #a9c0bd; border-radius:5px; background:#fff; cursor:pointer; position:relative;
+  transition:background-color .2s, border-color .2s, box-shadow .2s, transform .12s;
+}
+.pf-chk input:hover{border-color:var(--green-600)}
+.pf-chk input:active{transform:scale(.92)}
+.pf-chk input:checked{
+  border-color:var(--green-800); background-color:var(--green-800);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:center; background-size:14px 14px; box-shadow:0 0 0 3px rgba(11,93,82,.12);
+}
+.pf-chk input:focus-visible{outline:2px solid rgba(18,144,127,.45); outline-offset:2px}
+.pf-chk--block{display:flex; align-items:flex-start; gap:11px; font-size:.98rem; padding:5px 0}
+.pf-chk--block input{margin-top:3px}
+
+/* ঠিকানা */
+.pf-addr{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px 22px; margin-top:5px}
+.pf-addr .pf-field{flex-wrap:nowrap; gap:8px}
+.pf-topline{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.pf-linkbtn{border:0; background:transparent; padding:3px 10px; border-radius:999px; cursor:pointer; color:var(--green-700);
+  font-family:var(--font-body); font-size:.85rem; font-weight:600; transition:.2s}
+.pf-linkbtn:hover{background:var(--green-100); color:var(--green-800)}
+
+/* ১২ ঘরের মোবাইল বক্স */
+.pf-phones{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:6px; max-width:430px; margin-top:7px}
+.pf-phones input{aspect-ratio:1/1; width:100%; min-width:0; padding:0; border:1.5px solid #c9dcd9; border-radius:9px; background:#fff;
+  text-align:center; font-family:var(--font-body); font-size:1.05rem; font-weight:600; color:var(--ink);
+  transition:border-color .2s, box-shadow .2s, background .2s, transform .12s}
+.pf-phones input:hover{border-color:#a9c6c2}
+.pf-phones input:focus{outline:none; border-color:var(--green-600); background:#f4fdfa; box-shadow:0 0 0 3.5px rgba(18,144,127,.15); transform:translateY(-1px)}
+.pf-phones input.is-filled{border-color:#9fc9c2; background:#f2fbf8}
+.pf-phones.pf-has-error input{border-color:#c0392b; background:rgba(192,57,43,.04)}
+
+/* ঘোষণা + স্বাক্ষর */
+.pf-decl{background:var(--green-50); border:1px solid var(--line); border-radius:16px; padding:15px 17px; display:flex; flex-direction:column; gap:2px}
+.pf-signrow{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:26px; margin-top:14px; align-items:end}
+.pf-date{align-items:baseline; align-self:end; padding-bottom:2.9rem}
+.pf-signcol{display:flex; flex-direction:column; gap:8px}
+.pf-signbox{position:relative; border:1.5px solid #b9d0cd; border-radius:15px; background:#fff; height:156px; overflow:hidden;
+  box-shadow:inset 0 2px 12px rgba(6,60,52,.06); transition:border-color .2s, box-shadow .2s}
+.pf-signbox:hover{border-color:var(--green-600)}
+.pf-signbox.pf-has-error{border-color:#c0392b; box-shadow:0 0 0 4px rgba(192,57,43,.11)}
+.pf-signbox canvas{width:100%; height:100%; display:block; cursor:crosshair; touch-action:none}
+.pf-signhint{position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; color:#a8bdbf; font-size:.92rem; transition:opacity .2s}
+.pf-signbox.is-signed .pf-signhint{opacity:0}
+.pf-signfoot{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.pf-sigclear{width:2.5rem; height:2.5rem; flex:none; display:grid; place-items:center; border:1.5px solid var(--line); border-radius:13px;
+  background:#fff; color:var(--ink-2); cursor:pointer; transition:.2s}
+.pf-sigclear svg{display:block}
+.pf-sigclear:hover{color:#c0392b; border-color:rgba(192,57,43,.45); background:rgba(192,57,43,.06)}
+.pf-sigclear:active{transform:scale(.93)}
+.pf-signcap{font-size:.9rem; font-weight:600; color:var(--ink-2); text-align:center}
+
+/* অ্যাকশন */
+.pf-actions{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  margin-top:20px; padding-top:18px; border-top:1px solid var(--line)}
+.pf-actions__note{font-size:.86rem; color:var(--muted); line-height:1.7; max-width:46ch; margin:0}
+.pf-actions__note b{color:var(--green-800); font-family:var(--font-head)}
+.pf-actions__btns{display:flex; gap:10px; flex-wrap:wrap}
+
+/* সফলতা + PDF কার্ড */
+.pf-success{padding:30px 24px 28px; text-align:center}
+.pf-success[hidden]{display:none}
+.pf-success__icon{width:66px; height:66px; margin:0 auto 12px; border-radius:50%; display:grid; place-items:center; color:#fff;
+  background:linear-gradient(140deg,var(--green-600),var(--green-900)); box-shadow:0 18px 32px -18px rgba(6,60,52,.9)}
+.pf-success h3{font-size:1.6rem; margin-bottom:4px}
+.pf-success__lead{color:var(--ink-2); max-width:56ch; margin:0 auto 12px}
+.pf-success__no{display:inline-block; padding:6px 18px; border-radius:999px; background:var(--green-50); border:1px dashed rgba(11,93,82,.4);
+  font-size:.9rem; color:var(--green-800); margin:0}
+.pf-success__no b{font-weight:700; letter-spacing:.03em}
+.pf-summary{text-align:left; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 26px; margin:18px 0 0;
+  border-top:1px solid var(--line); padding-top:12px}
+.pf-summary div{display:flex; flex-direction:column; padding:7px 0; border-bottom:1px dashed var(--line)}
+.pf-summary dt{font-size:.77rem; color:var(--muted); font-weight:500}
+.pf-summary dd{margin:0; font-weight:600; color:var(--ink); font-size:.95rem; word-break:break-word}
+.pf-pdf{margin-top:18px; text-align:left; border:1px solid var(--line); border-radius:18px; background:var(--green-50); padding:14px 16px 16px}
+.pf-pdf__head{display:flex; align-items:center; gap:12px}
+.pf-pdf__tag{display:inline-grid; place-items:center; width:2.6rem; height:2.6rem; flex:none; border-radius:12px; background:var(--green-900);
+  color:#fff; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.72rem; font-weight:700; letter-spacing:.05em}
+.pf-pdf__head > div{display:flex; flex-direction:column; line-height:1.45; min-width:0}
+.pf-pdf__head b{font-family:var(--font-head); color:var(--green-900); font-size:1rem}
+.pf-pdf__head span{font-size:.78rem; color:var(--muted); word-break:break-all}
+.pf-pdf__open{margin-left:auto; width:2.3rem; height:2.3rem; flex:none; display:grid; place-items:center; border:1.5px solid var(--line);
+  border-radius:11px; background:#fff; color:var(--ink-2); cursor:pointer; font-size:1.05rem; line-height:1; transition:.2s}
+.pf-pdf__open:hover{color:var(--green-800); border-color:var(--green-600)}
+.pf-pdf__open:disabled{opacity:.4; cursor:not-allowed}
+.pf-pdf__status{margin:10px 0 0; font-size:.86rem; font-weight:500; color:var(--ink-2); display:flex; align-items:center; gap:8px}
+.pf-pdf__status.is-loading::before{content:""; width:1rem; height:1rem; flex:none; border-radius:50%; border:2px solid rgba(18,144,127,.22);
+  border-top-color:var(--green-600); animation:pfspin .8s linear infinite}
+.pf-pdf__status.is-done{color:var(--green-800); font-weight:600}
+.pf-pdf__status.is-error{color:#c0392b; font-weight:600}
+@keyframes pfspin{to{transform:rotate(360deg)}}
+.pf-pdf__preview{margin-top:12px; padding:10px; border-radius:14px; border:1px solid var(--line); background:#fff; display:flex; justify-content:center}
+.pf-pdf__preview[hidden]{display:none}
+.pf-pdf__preview img{max-height:440px; width:auto; max-width:100%; border-radius:4px; box-shadow:0 16px 30px -20px rgba(6,60,52,.55); cursor:zoom-in}
+.pf-success__actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px}
+.pf-btn-wa{background:linear-gradient(135deg,#24c15e,#128C7E); color:#fff; box-shadow:var(--shadow)}
+.pf-btn-wa:hover{background:linear-gradient(135deg,#1fb055,#0e8073); color:#fff; transform:translateY(-2px)}
+.pf-success__note{margin:14px 0 0; font-size:.84rem; line-height:1.8; color:var(--muted); text-align:left;
+  background:#fff; border:1px dashed var(--line); border-radius:13px; padding:10px 13px}
+.pf-success__note a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+
+@media (max-width:860px){
+  .pf-c7,.pf-c6,.pf-c5{grid-column:span 12}
+  .pf-body{padding:4px 16px 18px}
+  .pf-head{padding:16px 16px; gap:12px}
+  .pf-head__logo{width:54px; height:54px; border-radius:13px}
+  .pf-addr{grid-template-columns:1fr}
+  .pf-signrow{grid-template-columns:1fr; gap:16px}
+  .pf-date{padding-bottom:0}
+  .pf-summary{grid-template-columns:1fr}
+  .pf-success{padding:24px 14px 22px}
+}
+@media (max-width:560px){
+  .pf-grid{gap:4px 16px}
+  .pf-phones{grid-template-columns:repeat(6,minmax(0,1fr)); max-width:100%}
+  .pf-input{flex:1 1 7rem; font-size:.98rem}
+  .pf-seg{flex:0 0 auto; width:2.9rem}
+  .pf-seg--y{width:4.05rem}
+  .pf-dob__hint{flex-basis:100%; margin-left:0}
+  .pf-actions__btns{width:100%}
+  .pf-actions__btns .btn{flex:1 1 auto}
+  .pf-success__actions .btn{flex:1 1 100%}
+  .pf-head__badge{display:none}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">মূল কনটেন্টে যান</a>
@@ -368,7 +591,7 @@ footer ul{list-style:none; padding:0; margin:0; display:grid; gap:9px}
 <header id="top">
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="তাকওয়া টাচ ফাউন্ডেশন হোম">
-      <img src="assets/logo.svg" alt="তাকওয়া টাচ ফাউন্ডেশনের লোগো" />
+      <img src="assets/logo-512.png" alt="তাকওয়া টাচ ফাউন্ডেশনের লোগো" width="46" height="46" />
       <span class="brand-txt">
         <b>তাকওয়া টাচ ফাউন্ডেশন</b>
         <span>TAQWA TOUCH FOUNDATION</span>
@@ -672,52 +895,281 @@ footer ul{list-style:none; padding:0; margin:0; display:grid; gap:9px}
       </p>
     </div>
 
-    <div class="grid g2" style="align-items:start;gap:36px">
-      <form id="joinForm" novalidate>
-        <h3 style="margin-bottom:18px">স্বেচ্ছাসেবক নিবন্ধন ফর্ম</h3>
-        <div class="row2">
-          <div class="field">
-            <label for="name">আপনার নাম <span style="color:#c0392b">*</span></label>
-            <input id="name" name="name" type="text" placeholder="" required />
+    <div class="grid" style="gap:32px">
+      <form id="joinForm" class="paper-form" novalidate>
+        <div class="pf-head">
+          <img class="pf-head__logo" src="assets/logo-512.png" alt="তাকওয়া টাচ ফাউন্ডেশনের লোগো" width="64" height="64" loading="lazy" />
+          <div class="pf-head__title">
+            <span class="pf-head__kicker">তাকওয়া টাচ ফাউন্ডেশন · TAQWA TOUCH FOUNDATION</span>
+            <h3>সদস্য আবেদন ফরম</h3>
+            <p>সব তথ্য ইংরেজি / বাংলায় স্পষ্টভাবে লিখুন। <i class="pf-req">*</i> চিহ্নিত ঘরগুলো আবশ্যক।</p>
           </div>
-          <div class="field">
-            <label for="phone">মোবাইল নম্বর <span style="color:#c0392b">*</span></label>
-            <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" required />
+          <span class="pf-head__badge">সদস্যতা · ২০২৬</span>
+        </div>
+
+        <div class="pf-body" id="pfBody">
+
+          <!-- ০১–০৯ ব্যক্তিগত তথ্যাবলী -->
+          <div class="pf-group">
+            <h4 class="pf-group__title">ব্যক্তিগত তথ্যাবলী</h4>
+            <div class="pf-grid">
+              <div class="pf-field pf-c12">
+                <label class="pf-label" for="pfFullName"><span class="pf-num">০১.</span> পূর্ণ নাম <i class="pf-req">*</i></label>
+                <input class="pf-input" id="pfFullName" name="fullName" type="text" placeholder="যেমন: মোহাম্মাদ আব্দুল্লাহ" autocomplete="name" required />
+                <p class="pf-error" data-error></p>
+              </div>
+              <div class="pf-field pf-c6">
+                <label class="pf-label" for="pfFather"><span class="pf-num">০২.</span> পিতার নাম <i class="pf-req">*</i></label>
+                <input class="pf-input" id="pfFather" name="fatherName" type="text" placeholder="পিতার পূর্ণ নাম" required />
+                <p class="pf-error" data-error></p>
+              </div>
+              <div class="pf-field pf-c6">
+                <label class="pf-label" for="pfMother"><span class="pf-num">০৩.</span> মাতার নাম <i class="pf-req">*</i></label>
+                <input class="pf-input" id="pfMother" name="motherName" type="text" placeholder="মাতার পূর্ণ নাম" required />
+                <p class="pf-error" data-error></p>
+              </div>
+              <div class="pf-field pf-c6">
+                <span class="pf-label" id="pfDobLabel"><span class="pf-num">০৪.</span> জন্ম তারিখ <i class="pf-req">*</i></span>
+                <div class="pf-dob" role="group" aria-labelledby="pfDobLabel">
+                  <input class="pf-input pf-seg" id="pfDobD" name="dobDay" type="text" inputmode="numeric" maxlength="2" placeholder="দিন" aria-label="জন্ম তারিখের দিন" required />
+                  <span class="pf-slash" aria-hidden="true">/</span>
+                  <input class="pf-input pf-seg" id="pfDobM" name="dobMonth" type="text" inputmode="numeric" maxlength="2" placeholder="মাস" aria-label="জন্ম তারিখের মাস" required />
+                  <span class="pf-slash" aria-hidden="true">/</span>
+                  <input class="pf-input pf-seg pf-seg--y" id="pfDobY" name="dobYear" type="text" inputmode="numeric" maxlength="4" placeholder="বছর" aria-label="জন্ম তারিখের বছর" required />
+                  <span class="pf-dob__hint">(দিন/মাস/বছর)</span>
+                </div>
+                <p class="pf-error" data-error></p>
+              </div>
+              <div class="pf-field pf-c6">
+                <span class="pf-label" id="pfGenderLabel"><span class="pf-num">০৫.</span> লিঙ্গ <i class="pf-req">*</i></span>
+                <div class="pf-choices" role="radiogroup" aria-labelledby="pfGenderLabel">
+                  <label class="pf-chk"><input type="radio" name="gender" value="পুরুষ" required /><span>পুরুষ</span></label>
+                  <label class="pf-chk"><input type="radio" name="gender" value="মহিলা" /><span>মহিলা</span></label>
+                  <label class="pf-chk"><input type="radio" name="gender" value="অন্যান্য" /><span>অন্যান্য</span></label>
+                </div>
+                <p class="pf-error" data-error></p>
+              </div>
+              <div class="pf-field pf-c12">
+                <label class="pf-label" for="pfNid"><span class="pf-num">০৬.</span> জাতীয় পরিচয়পত্র নং / জন্ম নিবন্ধন নং <i class="pf-req">*</i></label>
+                <input class="pf-input" id="pfNid" name="nid" type="text" inputmode="numeric" maxlength="17" placeholder="এনআইডি অথবা জন্ম নিবন্ধন নম্বর" required />
+                <p class="pf-error" data-error></p>
+              </div>
+              <div class="pf-field pf-c6">
+                <label class="pf-label" for="pfMobile"><span class="pf-num">০৭.</span> মোবাইল নম্বর <i class="pf-req">*</i></label>
+                <input class="pf-input" id="pfMobile" name="mobile" type="tel" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" autocomplete="tel" required />
+                <p class="pf-error" data-error></p>
+              </div>
+              <div class="pf-field pf-c6">
+                <label class="pf-label" for="pfAltMobile"><span class="pf-num">০৮.</span> বিকল্প মোবাইল নম্বর</label>
+                <input class="pf-input" id="pfAltMobile" name="altMobile" type="tel" inputmode="numeric" maxlength="11" placeholder="যদি থাকে" />
+                <p class="pf-error" data-error></p>
+              </div>
+              <div class="pf-field pf-c12">
+                <label class="pf-label" for="pfEmail"><span class="pf-num">০৯.</span> ই-মেইল (যদি থাকে)</label>
+                <input class="pf-input" id="pfEmail" name="email" type="email" placeholder="example@mail.com" autocomplete="email" />
+                <p class="pf-error" data-error></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ১০–১১ ঠিকানা -->
+          <div class="pf-group">
+            <h4 class="pf-group__title">ঠিকানা</h4>
+            <div class="pf-grid">
+              <div class="pf-field pf-c12 pf-field--stack">
+                <span class="pf-label"><span class="pf-num">১০.</span> বর্তমান ঠিকানা <i class="pf-req">*</i></span>
+                <div class="pf-addr">
+                  <div class="pf-field">
+                    <label class="pf-label pf-label--sub" for="pfPresThana">থানা</label>
+                    <input class="pf-input" id="pfPresThana" name="presentThana" type="text" placeholder="থানার নাম" required />
+                  </div>
+                  <div class="pf-field">
+                    <label class="pf-label pf-label--sub" for="pfPresDist">জেলা</label>
+                    <input class="pf-input" id="pfPresDist" name="presentDistrict" type="text" placeholder="জেলার নাম" required />
+                  </div>
+                  <div class="pf-field">
+                    <label class="pf-label pf-label--sub" for="pfPresPost">পোস্ট কোড</label>
+                    <input class="pf-input" id="pfPresPost" name="presentPost" type="text" inputmode="numeric" maxlength="4" placeholder="৪ ডিজিট" required />
+                  </div>
+                </div>
+                <p class="pf-error" data-error></p>
+              </div>
+              <div class="pf-field pf-c12 pf-field--stack">
+                <div class="pf-topline">
+                  <span class="pf-label"><span class="pf-num">১১.</span> স্থায়ী ঠিকানা <i class="pf-req">*</i></span>
+                  <button type="button" class="pf-linkbtn" id="pfCopyAddr">⌁ বর্তমান ঠিকানা অনুলিপি করুন</button>
+                </div>
+                <div class="pf-addr">
+                  <div class="pf-field">
+                    <label class="pf-label pf-label--sub" for="pfPermThana">থানা</label>
+                    <input class="pf-input" id="pfPermThana" name="permThana" type="text" placeholder="থানার নাম" required />
+                  </div>
+                  <div class="pf-field">
+                    <label class="pf-label pf-label--sub" for="pfPermDist">জেলা</label>
+                    <input class="pf-input" id="pfPermDist" name="permDistrict" type="text" placeholder="জেলার নাম" required />
+                  </div>
+                  <div class="pf-field">
+                    <label class="pf-label pf-label--sub" for="pfPermPost">পোস্ট কোড</label>
+                    <input class="pf-input" id="pfPermPost" name="permPost" type="text" inputmode="numeric" maxlength="4" placeholder="৪ ডিজিট" required />
+                  </div>
+                </div>
+                <p class="pf-error" data-error></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ১২–১৬ অন্যান্য তথ্যাবলী -->
+          <div class="pf-group">
+            <h4 class="pf-group__title">অন্যান্য তথ্যাবলী</h4>
+            <div class="pf-grid">
+              <div class="pf-field pf-c6">
+                <label class="pf-label" for="pfJob"><span class="pf-num">১২.</span> পেশা <i class="pf-req">*</i></label>
+                <input class="pf-input" id="pfJob" name="occupation" type="text" placeholder="যেমন: শিক্ষার্থী / ব্যবসায়ী" required />
+                <p class="pf-error" data-error></p>
+              </div>
+              <div class="pf-field pf-c6">
+                <label class="pf-label" for="pfBlood"><span class="pf-num">১৩.</span> রক্তের গ্রুপ</label>
+                <input class="pf-input" id="pfBlood" name="bloodGroup" type="text" list="pfBloodList" placeholder="নির্বাচন করুন বা লিখুন" />
+                <datalist id="pfBloodList">
+                  <option value="A+"></option><option value="A−"></option><option value="B+"></option><option value="B−"></option>
+                  <option value="AB+"></option><option value="AB−"></option><option value="O+"></option><option value="O−"></option>
+                  <option value="জানা নেই"></option>
+                </datalist>
+                <p class="pf-error" data-error></p>
+              </div>
+              <div class="pf-field pf-c12">
+                <label class="pf-label" for="pfEdu"><span class="pf-num">১৪.</span> শিক্ষাগত যোগ্যতা <i class="pf-req">*</i></label>
+                <input class="pf-input" id="pfEdu" name="education" type="text" placeholder="যেমন: স্নাতক / স্নাতকোত্তর / দাওরায়ে হাদিস" required />
+                <p class="pf-error" data-error></p>
+              </div>
+              <div class="pf-field pf-c12 pf-field--stack">
+                <span class="pf-label" id="pfJoinLabel"><span class="pf-num">১৫.</span> আপনি কীভাবে আমাদের সাথে যুক্ত হতে চান? <i class="pf-req">*</i></span>
+                <div class="pf-choices" role="radiogroup" aria-labelledby="pfJoinLabel">
+                  <label class="pf-chk"><input type="radio" name="joinType" value="স্বেচ্ছাসেবক" id="pfJoinVol" required /><span>স্বেচ্ছাসেবক</span></label>
+                  <label class="pf-chk"><input type="radio" name="joinType" value="নিয়মিত সদস্য" /><span>নিয়মিত সদস্য</span></label>
+                  <label class="pf-chk"><input type="radio" name="joinType" value="দাতা সদস্য" /><span>দাতা সদস্য</span></label>
+                  <label class="pf-chk"><input type="radio" name="joinType" value="অন্যান্য" id="pfJoinOther" /><span>অন্যান্য</span></label>
+                  <input class="pf-input pf-input--other" id="pfJoinOtherText" name="joinOtherText" type="text" placeholder="উল্লেখ করুন" aria-label="অন্যান্য (উল্লেখ করুন)" hidden />
+                </div>
+                <p class="pf-error" data-error></p>
+              </div>
+              <div class="pf-field pf-c12 pf-field--stack">
+                <label class="pf-label" for="pfPurpose"><span class="pf-num">১৬.</span> সদস্য হওয়ার উদ্দেশ্য / আপনি আমাদের সাথে কীভাবে কাজ করতে চান? <i class="pf-req">*</i></label>
+                <textarea class="pf-input pf-input--area" id="pfPurpose" name="purpose" rows="3" maxlength="500" placeholder="সংক্ষেপে লিখুন…" required></textarea>
+                <div class="pf-meta"><p class="pf-error" data-error></p><span class="pf-count"><span id="pfCount">০</span>/৫০০</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ১৭–১৯ জরুরি যোগাযোগ -->
+          <div class="pf-group">
+            <h4 class="pf-group__title">জরুরি যোগাযোগ</h4>
+            <div class="pf-grid">
+              <div class="pf-field pf-c7">
+                <label class="pf-label" for="pfEmName"><span class="pf-num">১৭.</span> জরুরি যোগাযোগের নাম <i class="pf-req">*</i></label>
+                <input class="pf-input" id="pfEmName" name="emergencyName" type="text" placeholder="নাম" required />
+                <p class="pf-error" data-error></p>
+              </div>
+              <div class="pf-field pf-c5">
+                <label class="pf-label" for="pfEmRel">সম্পর্ক <i class="pf-req">*</i></label>
+                <input class="pf-input" id="pfEmRel" name="emergencyRelation" type="text" placeholder="যেমন: পিতা / ভাই" required />
+                <p class="pf-error" data-error></p>
+              </div>
+              <div class="pf-field pf-c12 pf-field--stack">
+                <span class="pf-label" id="pfPhoneLabel"><span class="pf-num">১৮.</span> মোবাইল নম্বর <i class="pf-req">*</i></span>
+                <div class="pf-phones" id="pfPhones" role="group" aria-labelledby="pfPhoneLabel"></div>
+                <p class="pf-error" data-error></p>
+              </div>
+              <div class="pf-field pf-c12">
+                <label class="pf-label" for="pfEmAddr"><span class="pf-num">১৯.</span> ঠিকানা <i class="pf-req">*</i></label>
+                <input class="pf-input" id="pfEmAddr" name="emergencyAddress" type="text" placeholder="গ্রাম/মহল্লা, থানা, জেলা" required />
+                <p class="pf-error" data-error></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ঘোষণা + স্বাক্ষর -->
+          <div class="pf-group">
+            <h4 class="pf-group__title">ঘোষণা</h4>
+            <div class="pf-decl" id="pfDeclBox">
+              <label class="pf-chk pf-chk--block">
+                <input type="checkbox" id="pfDeclTruth" name="declareTruth" required />
+                <span>আমি এই মর্মে ঘোষণা করছি যে, উপরোক্ত তথ্যাবলী সঠিক ও সত্য।</span>
+              </label>
+              <label class="pf-chk pf-chk--block">
+                <input type="checkbox" id="pfDeclTerms" name="declareTerms" required />
+                <span>ফাউন্ডেশনের নীতিমালা ও শর্তাবলী মেনে চলতে সম্মত আছি।</span>
+              </label>
+              <p class="pf-error" data-error></p>
+
+              <div class="pf-signrow">
+                <div class="pf-field pf-date">
+                  <label class="pf-label" for="pfDate">তারিখ</label>
+                  <input class="pf-input" id="pfDate" name="applyDate" type="text" placeholder="দিন/মাস/বছর" inputmode="numeric" required />
+                </div>
+                <div class="pf-signcol" id="pfSignField">
+                  <div class="pf-signbox" id="pfSignBox">
+                    <canvas id="pfSignPad" aria-label="আবেদনকারীর স্বাক্ষর" role="img"></canvas>
+                    <span class="pf-signhint" id="pfSignHint">এখানে আঙুল দিয়ে স্বাক্ষর করুন</span>
+                  </div>
+                  <div class="pf-signfoot">
+                    <button type="button" class="pf-sigclear" id="pfSignClear" title="স্বাক্ষর মুছে ফেলুন" aria-label="স্বাক্ষর মুছে ফেলুন">
+                      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                        <path d="M17 3.5v6.6a4.6 4.6 0 0 1-4.6 4.6H4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                        <path d="M9.2 10 4.3 14.7l4.9 4.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                    <span class="pf-signcap">আবেদনকারীর স্বাক্ষর <i class="pf-req">*</i></span>
+                  </div>
+                  <p class="pf-error" data-error></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pf-actions">
+            <p class="pf-actions__note"><b>জাযাকাল্লাহু খাইরান!</b> জমা দিলে আপনার তথ্যসহ একটি সুন্দর PDF তৈরি হবে — সেটি সরাসরি WhatsApp গ্রুপে পাঠাতে পারবেন।</p>
+            <div class="pf-actions__btns">
+              <button type="button" class="btn btn-ghost btn-sm" id="pfReset">ফরম খালি করুন</button>
+              <button type="submit" class="btn btn-primary" id="pfSubmit">আবেদন জমা দিন</button>
+            </div>
           </div>
         </div>
-        <div class="row2">
-          <div class="field">
-            <label for="area">আপনার এলাকা</label>
-            <input id="area" name="area" type="text" placeholder="যেমন: গোলাপনগর, ভেড়ামারা" />
+
+        <!-- সফলতা + PDF -->
+        <div class="pf-success" id="pfSuccess" hidden>
+          <div class="pf-success__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <div class="field">
-            <label for="interest">আপনি কোন কাজে সাহায্য করতে চান?</label>
-            <select id="interest" name="interest">
-              <option>যেকোনো কাজে</option>
-              <option>মাঠে শ্রমদান (রাস্তাঘাট/পরিষ্কার কাজ)</option>
-              <option>গরীব-অসহায়দের সহায়তা</option>
-              <option>চিকিৎসা সহায়তা ও রক্তদান (ভবিষ্যতে)</option>
-              <option>সোশ্যাল মিডিয়া ও প্রচার</option>
-              <option>তহবিল সংগ্রহ ও হিসাব</option>
-              <option>আইন ও পরামর্শ (স্বেচ্ছাসেবী)</option>
-            </select>
+          <h3>আবেদন গ্রহণ করা হয়েছে</h3>
+          <p class="pf-success__lead">জাযাকাল্লাহু খাইরান! আপনার আবেদন সফলভাবে জমা হয়েছে এবং নিচে স্বাক্ষরসহ PDF তৈরি হয়েছে।</p>
+          <p class="pf-success__no">আবেদন নম্বর <b id="pfAppNo"></b></p>
+
+          <dl class="pf-summary" id="pfSummary"></dl>
+
+          <div class="pf-pdf">
+            <div class="pf-pdf__head">
+              <span class="pf-pdf__tag">PDF</span>
+              <div><b>সদস্য আবেদনপত্র</b><span id="pfPdfName">—</span></div>
+              <button type="button" class="pf-pdf__open" id="pfOpenPdf" title="নতুন ট্যাবে PDF খুলুন" aria-label="নতুন ট্যাবে PDF খুলুন" disabled>↗</button>
+            </div>
+            <p class="pf-pdf__status" id="pfPdfStatus" role="status">আপনার তথ্যসহ PDF তৈরি হচ্ছে…</p>
+            <div class="pf-pdf__preview" id="pfPdfPreviewWrap" hidden><img id="pfPdfPreview" alt="সদস্য আবেদনপত্রের PDF প্রিভিউ" /></div>
           </div>
+
+          <div class="pf-success__actions">
+            <button type="button" class="btn pf-btn-wa" id="pfWhatsApp" disabled>WhatsApp-এ পাঠান</button>
+            <button type="button" class="btn btn-primary" id="pfDownload" disabled>PDF ডাউনলোড</button>
+            <button type="button" class="btn btn-ghost" id="pfNew">নতুন আবেদন</button>
+          </div>
+          <p class="pf-success__note">
+            মোবাইলে <strong>“WhatsApp-এ পাঠান”</strong> চাপলে শেয়ার শিট খুলবে — সেখান থেকে WhatsApp ও গ্রুপ বেছে নিলেই স্বাক্ষরসহ PDF সরাসরি চ্যাটে চলে যাবে।
+            কম্পিউটারে ফাইলটি ডাউনলোড হয়ে <a href="https://chat.whatsapp.com/CMWGPVYlagJIDrzR6nwug0?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" rel="noopener">WhatsApp গ্রুপ</a> খুলে যাবে — সেখানে PDFটি অ্যাটাচ করে পাঠান।
+          </p>
         </div>
-        <div class="field">
-          <label for="msg">একটু বলুন নিজের সম্পর্কে (ঐচ্ছিক)</label>
-          <textarea id="msg" name="msg" rows="3" placeholder="যেমন: আমি একজন ছাত্র, ছুটির দিনে সময় দিতে পারব..."></textarea>
-        </div>
-        <button class="btn btn-primary" type="submit" style="width:100%">✅ ফর্ম পাঠান</button>
-        <p class="form-note">
-          📌 ফর্মটি পাঠালে আমরা WhatsApp/ফোনে যোগাযোগ করব।
-          <span style="display:block;margin-top:6px">
-            বিকল্প: সরাসরি <a href="https://wa.me/8801607215421" target="_blank" rel="noopener">WhatsApp</a>
-            বা <a href="tel:+8801607215421">ফোন</a> করুন।
-          </span>
-        </p>
       </form>
 
-      <div class="grid" style="gap:18px">
+      <div class="grid g3" style="gap:18px">
         <div class="card reveal">
           <h3>🤲 স্বেচ্ছাসেবক হিসেবে যা পাবেন</h3>
           <ul>
@@ -743,9 +1195,7 @@ footer ul{list-style:none; padding:0; margin:0; display:grid; gap:9px}
       </div>
     </div>
   </div>
-</section>
-
-<!-- ===================== DONATE ===================== -->
+</section><!-- ===================== DONATE ===================== -->
 <section id="donate" class="donate" aria-labelledby="donate-title">
   <div class="wrap donate-grid">
     <div class="reveal">
@@ -936,7 +1386,7 @@ footer ul{list-style:none; padding:0; margin:0; display:grid; gap:9px}
     <div class="f-grid">
       <div>
         <div class="brand" style="color:#fff">
-          <img src="assets/logo.svg" alt="লোগো" />
+          <img src="assets/logo-512.png" alt="তাকওয়া টাচ ফাউন্ডেশনের লোগো" width="46" height="46" loading="lazy" />
           <span class="brand-txt">
             <b style="color:#fff">তাকওয়া টাচ ফাউন্ডেশন</b>
             <span style="color:#95bdb6">TAQWA TOUCH FOUNDATION</span>
@@ -1111,16 +1561,7 @@ footer ul{list-style:none; padding:0; margin:0; display:grid; gap:9px}
     var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
     window.open(url, "_blank", "noopener");
   }
-  var joinForm = $("#joinForm");
-  joinForm.addEventListener("submit", function(e){
-    e.preventDefault();
-    var d = collect(joinForm);
-    if (!d.name || !d.phone){ showToast("⚠️ নাম ও মোবাইল নম্বর অবশ্যই দিতে হবে"); return; }
-    if (!/^01[3-9]\d{8}$/.test(d.phone.replace(/[\s-]/g,""))){ showToast("⚠️ সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন"); return; }
-    sendToWhatsApp("🤝 স্বেচ্ছাসেবক নিবন্ধন — তাকওয়া টাচ ফাউন্ডেশন", d);
-    showToast("✅ ধন্যবাদ " + d.name + "! আমরা শীঘ্রই যোগাযোগ করব।");
-    joinForm.reset();
-  });
+  /* joinForm এখন আলাদা স্ক্রিপ্টে (নিচে) পরিচালিত হয় */
   var contactForm = $("#contactForm");
   contactForm.addEventListener("submit", function(e){
     e.preventDefault();
@@ -1141,6 +1582,788 @@ footer ul{list-style:none; padding:0; margin:0; display:grid; gap:9px}
 
   /* ---- Year ---- */
   $("#yr").textContent = new Date().getFullYear();
+})();
+</script>
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   সদস্য আবেদন ফরম — ভ্যালিডেশন, স্বাক্ষর প্যাড, A4 PDF (স্বাক্ষরসহ)
+   ও WhatsApp গ্রুপে শেয়ার।  (শুধু #joinForm-এর জন্য)
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  "use strict";
+  var form = document.getElementById("joinForm");
+  if (!form) return;
+
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  var WA_GROUP = "https://chat.whatsapp.com/CMWGPVYlagJIDrzR6nwug0?s=cl&p=a&mlu=4&ilr=4&iam=2";
+  var BN = "০১২৩৪৫৬৭৮৯";
+  var toBn = function (v) { return String(v).replace(/\d/g, function (d) { return BN[+d]; }); };
+  var toEn = function (v) { return String(v).replace(/[০-৯]/g, function (d) { return BN.indexOf(d); }); };
+  var digitsOnly = function (v) { return toEn(v).replace(/\D+/g, ""); };
+  var val = function (el) { return el ? el.value.trim() : ""; };
+
+  /* ---- টোস্ট (সাইটের নিজের #toast ব্যবহার) ---- */
+  var toastEl = document.getElementById("toast"), toastTimer;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 3400);
+  }
+
+  var F = {
+    fullName: $("#pfFullName"), father: $("#pfFather"), mother: $("#pfMother"),
+    dobD: $("#pfDobD"), dobM: $("#pfDobM"), dobY: $("#pfDobY"),
+    nid: $("#pfNid"), mobile: $("#pfMobile"), altMobile: $("#pfAltMobile"), email: $("#pfEmail"),
+    presThana: $("#pfPresThana"), presDist: $("#pfPresDist"), presPost: $("#pfPresPost"),
+    permThana: $("#pfPermThana"), permDist: $("#pfPermDist"), permPost: $("#pfPermPost"),
+    job: $("#pfJob"), blood: $("#pfBlood"), edu: $("#pfEdu"),
+    joinOtherText: $("#pfJoinOtherText"), purpose: $("#pfPurpose"),
+    emName: $("#pfEmName"), emRel: $("#pfEmRel"), emAddr: $("#pfEmAddr"),
+    declTruth: $("#pfDeclTruth"), declTerms: $("#pfDeclTerms"), date: $("#pfDate")
+  };
+  var checkedValue = function (name) {
+    var el = $('input[name="' + name + '"]:checked', form);
+    return el ? el.value : "";
+  };
+
+  /* ═══════════ ১৮ — ১২ ঘরের মোবাইল বক্স ═══════════ */
+  var grid = $("#pfPhones");
+  var boxes = [];
+  for (var i = 0; i < 12; i++) {
+    var inp = document.createElement("input");
+    inp.type = "text"; inp.inputMode = "numeric"; inp.maxLength = 1; inp.autocomplete = "off";
+    inp.id = "pfPhone" + i; inp.name = "emergencyPhone";
+    inp.setAttribute("aria-label", "মোবাইল নম্বরের " + toBn(i + 1) + " নম্বর ঘর");
+    grid.appendChild(inp);
+    boxes.push(inp);
+  }
+  function phoneValue() { return boxes.map(function (b) { return b.value; }).join(""); }
+  function setPhoneValue(v) {
+    var d = digitsOnly(v).slice(0, 12).split("");
+    boxes.forEach(function (b, k) { b.value = d[k] || ""; b.classList.toggle("is-filled", !!d[k]); });
+  }
+  boxes.forEach(function (box, idx) {
+    box.addEventListener("input", function () {
+      var raw = digitsOnly(box.value);
+      box.value = raw.slice(-1) || "";
+      box.classList.toggle("is-filled", !!box.value);
+      grid.classList.remove("pf-has-error");
+      if (box.value && idx < boxes.length - 1) boxes[idx + 1].focus();
+    });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "Backspace" && !box.value && idx > 0) {
+        e.preventDefault(); boxes[idx - 1].focus(); boxes[idx - 1].value = "";
+        boxes[idx - 1].classList.remove("is-filled");
+      }
+      if (e.key === "ArrowLeft" && idx > 0) { e.preventDefault(); boxes[idx - 1].focus(); }
+      if (e.key === "ArrowRight" && idx < boxes.length - 1) { e.preventDefault(); boxes[idx + 1].focus(); }
+    });
+    box.addEventListener("focus", function () { box.select(); });
+    box.addEventListener("paste", function (e) {
+      e.preventDefault();
+      var t = digitsOnly((e.clipboardData || window.clipboardData).getData("text")).slice(0, 12 - idx);
+      t.split("").forEach(function (ch, k) {
+        var target = boxes[idx + k];
+        if (target) { target.value = ch; target.classList.add("is-filled"); }
+      });
+      var nxt = boxes[Math.min(idx + t.length, 11)];
+      if (nxt) nxt.focus();
+    });
+  });
+
+  /* ═══════════ সংখ্যা-ভিত্তিক ইনপুট ═══════════ */
+  function bindDigits(el, max, next) {
+    if (!el) return;
+    el.addEventListener("input", function () {
+      var clean = digitsOnly(el.value).slice(0, max);
+      if (el.value !== clean) el.value = clean;
+      if (next && clean.length >= max) next.focus();
+    });
+  }
+  bindDigits(F.mobile, 11); bindDigits(F.altMobile, 11); bindDigits(F.nid, 17);
+  bindDigits(F.presPost, 4, F.permThana); bindDigits(F.permPost, 4);
+  bindDigits(F.dobD, 2, F.dobM); bindDigits(F.dobM, 2, F.dobY); bindDigits(F.dobY, 4);
+  if (F.date) F.date.addEventListener("input", function () { F.date.value = F.date.value.replace(/[^\d০-৯/\-.]/g, ""); });
+
+  function todayBn() {
+    var d = new Date(), p = function (n) { return String(n).padStart(2, "0"); };
+    return toBn(p(d.getDate())) + "/" + toBn(p(d.getMonth() + 1)) + "/" + toBn(d.getFullYear());
+  }
+  if (F.date && !F.date.value) F.date.value = todayBn();
+
+  /* ═══════════ ১৫ — "অন্যান্য" ═══════════ */
+  var otherRadio = $("#pfJoinOther");
+  function toggleOther() {
+    var show = !!(otherRadio && otherRadio.checked);
+    if (!F.joinOtherText) return;
+    F.joinOtherText.hidden = !show;
+    if (show) setTimeout(function () { F.joinOtherText.focus(); }, 40);
+    else F.joinOtherText.value = "";
+  }
+  $$('input[name="joinType"]', form).forEach(function (r) { r.addEventListener("change", toggleOther); });
+  toggleOther();
+
+  /* ═══════════ ঠিকানা অনুলিপি ═══════════ */
+  var copyBtn = $("#pfCopyAddr");
+  if (copyBtn) copyBtn.addEventListener("click", function () {
+    var pairs = [[F.presThana, F.permThana], [F.presDist, F.permDist], [F.presPost, F.permPost]];
+    if (!pairs.some(function (p) { return val(p[0]); })) { toast("আগে বর্তমান ঠিকানা লিখুন"); if (F.presThana) F.presThana.focus(); return; }
+    pairs.forEach(function (p) { if (p[0] && p[1]) p[1].value = p[0].value; });
+    toast("স্থায়ী ঠিকানায় অনুলিপি করা হয়েছে");
+  });
+
+  /* ═══════════ ১৬ — অক্ষর গণনা ═══════════ */
+  var countEl = $("#pfCount");
+  if (F.purpose && countEl) {
+    var upd = function () { countEl.textContent = toBn(F.purpose.value.length); };
+    F.purpose.addEventListener("input", upd); upd();
+  }
+
+  /* ═══════════ স্বাক্ষর প্যাড (সাদা বক্স · চিকন কালো কালি · বাধ্যতামূলক) ═══════════ */
+  var pad = $("#pfSignPad"), signBox = $("#pfSignBox"), signField = $("#pfSignField");
+  var pctx = pad ? pad.getContext("2d") : null;
+  var INK = "#111111", INK_W = 1.6;
+  var drawing = false, lastPt = null, strokeFrom = null, hasSign = false;
+
+  function sizePad() {
+    if (!pad) return;
+    var dpr = window.devicePixelRatio || 1, r = pad.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var snap = hasSign ? pad.toDataURL() : null;
+    pad.width = Math.round(r.width * dpr); pad.height = Math.round(r.height * dpr);
+    pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pctx.lineWidth = INK_W; pctx.lineCap = "round"; pctx.lineJoin = "round"; pctx.strokeStyle = INK; pctx.fillStyle = INK;
+    if (snap) { var img = new Image(); img.onload = function () { pctx.drawImage(img, 0, 0, r.width, r.height); }; img.src = snap; }
+  }
+  function clearSign() {
+    if (!pad) return;
+    pctx.save(); pctx.setTransform(1, 0, 0, 1, 0, 0); pctx.clearRect(0, 0, pad.width, pad.height); pctx.restore();
+    hasSign = false;
+    if (signBox) signBox.classList.remove("is-signed", "pf-has-error");
+    var err = signField ? signField.querySelector("[data-error]") : null;
+    if (err) err.textContent = "";
+  }
+  function signBounds() {
+    var w = pad.width, h = pad.height;
+    if (!w || !h) return null;
+    var data = pctx.getImageData(0, 0, w, h).data;
+    var minX = w, minY = h, maxX = -1, maxY = -1;
+    for (var y = 0; y < h; y += 2) for (var x = 0; x < w; x += 2) {
+      if (data[(y * w + x) * 4 + 3] > 10) {
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }
+    }
+    if (maxX < 0) return null;
+    var pad2 = 8;
+    minX = Math.max(0, minX - pad2); minY = Math.max(0, minY - pad2);
+    maxX = Math.min(w - 1, maxX + pad2); maxY = Math.min(h - 1, maxY + pad2);
+    return { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
+  }
+  function signSource() {
+    if (!pad || !hasSign) return null;
+    var b = signBounds();
+    return b ? { canvas: pad, bounds: b } : null;
+  }
+
+  if (pad) {
+    sizePad();
+    window.addEventListener("resize", sizePad);
+    if ("ResizeObserver" in window) new ResizeObserver(sizePad).observe(pad);
+
+    var pt = function (e) { var r = pad.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    var mark = function () {
+      if (signBox) signBox.classList.remove("pf-has-error");
+      var err = signField ? signField.querySelector("[data-error]") : null;
+      if (err) err.textContent = "";
+      if (hasSign) return;
+      hasSign = true;
+      if (signBox) signBox.classList.add("is-signed");
+    };
+
+    pad.addEventListener("pointerdown", function (e) {
+      e.preventDefault(); drawing = true;
+      try { pad.setPointerCapture(e.pointerId); } catch (err) {}
+      lastPt = pt(e); strokeFrom = lastPt;
+      pctx.beginPath(); pctx.arc(lastPt.x, lastPt.y, INK_W / 2, 0, Math.PI * 2); pctx.fill();
+      mark();
+    });
+    pad.addEventListener("pointermove", function (e) {
+      if (!drawing || !lastPt) return;
+      var p = pt(e), mid = { x: (lastPt.x + p.x) / 2, y: (lastPt.y + p.y) / 2 };
+      pctx.beginPath(); pctx.moveTo(strokeFrom.x, strokeFrom.y);
+      pctx.quadraticCurveTo(lastPt.x, lastPt.y, mid.x, mid.y); pctx.stroke();
+      strokeFrom = mid; lastPt = p;
+    });
+    var stop = function () {
+      if (!drawing) return;
+      if (lastPt && strokeFrom && (lastPt.x !== strokeFrom.x || lastPt.y !== strokeFrom.y)) {
+        pctx.beginPath(); pctx.moveTo(strokeFrom.x, strokeFrom.y); pctx.lineTo(lastPt.x, lastPt.y); pctx.stroke();
+      }
+      drawing = false; lastPt = null; strokeFrom = null;
+    };
+    pad.addEventListener("pointerup", stop);
+    pad.addEventListener("pointercancel", stop);
+    pad.addEventListener("pointerleave", stop);
+    pad.addEventListener("pointerout", stop);
+
+    var clearBtn = $("#pfSignClear");
+    if (clearBtn) clearBtn.addEventListener("click", function () { clearSign(); toast("স্বাক্ষর মুছে ফেলা হয়েছে"); });
+  }
+
+  /* ═══════════ ভ্যালিডেশন ═══════════ */
+  var PHONE_RE = /^01[3-9]\d{8}$/, EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+
+  function wrapOf(el) { return el ? (el.closest(".pf-field") || el.closest("#pfSignField") || el.closest(".pf-decl")) : null; }
+
+  function collectErrors() {
+    var errs = [];
+    var add = function (el, msg, focus) { errs.push({ wrap: wrapOf(el), msg: msg, focus: focus || el }); };
+
+    if (val(F.fullName).length < 2) add(F.fullName, "আপনার পূর্ণ নাম লিখুন (কমপক্ষে ২ অক্ষর)।");
+    if (val(F.father).length < 2) add(F.father, "পিতার নাম লিখুন।");
+    if (val(F.mother).length < 2) add(F.mother, "মাতার নাম লিখুন।");
+
+    var dd = Number(val(F.dobD)), mm = Number(val(F.dobM)), yy = Number(val(F.dobY)), now = new Date(), dobMsg = "";
+    if (!val(F.dobD) || !val(F.dobM) || !val(F.dobY)) dobMsg = "জন্ম তারিখের দিন, মাস ও বছর লিখুন।";
+    else if (mm < 1 || mm > 12) dobMsg = "মাস ১ থেকে ১২ এর মধ্যে হতে হবে।";
+    else if (dd < 1 || dd > 31) dobMsg = "দিন ১ থেকে ৩১ এর মধ্যে হতে হবে।";
+    else {
+      var probe = new Date(yy, mm - 1, dd);
+      if (probe.getFullYear() !== yy || probe.getMonth() !== mm - 1 || probe.getDate() !== dd) dobMsg = "সম্ভব নয় এমন তারিখ লিখেছেন।";
+      else if (yy < 1920 || yy > now.getFullYear() - 10) dobMsg = "সঠিক জন্ম সাল লিখুন।";
+    }
+    if (dobMsg) add(F.dobD, dobMsg, !val(F.dobD) ? F.dobD : (!val(F.dobM) ? F.dobM : F.dobY));
+
+    if (!checkedValue("gender")) add($('input[name="gender"]', form), "লিঙ্গ নির্বাচন করুন।");
+
+    var nid = digitsOnly(val(F.nid));
+    if (!nid) add(F.nid, "জাতীয় পরিচয়পত্র নং অথবা জন্ম নিবন্ধন নং লিখুন।");
+    else if ([10, 13, 17].indexOf(nid.length) === -1) add(F.nid, "সঠিক নম্বর দিন — ১০, ১৩ বা ১৭ ডিজিটের হতে হবে।");
+
+    var mob = digitsOnly(val(F.mobile));
+    if (!mob) add(F.mobile, "মোবাইল নম্বর লিখুন।");
+    else if (!PHONE_RE.test(mob)) add(F.mobile, "সঠিক ১১ ডিজিটের নম্বর দিন (যেমন: 01712345678)।");
+
+    var alt = digitsOnly(val(F.altMobile));
+    if (alt && !PHONE_RE.test(alt)) add(F.altMobile, "বিকল্প নম্বরটিও ১১ ডিজিটের ও ০১৩…/০১৭… দিয়ে শুরু হতে হবে।");
+    if (alt && mob && alt === mob) add(F.altMobile, "বিকল্প নম্বরটি মূল নম্বরের মতোই হয়েছে।");
+
+    if (val(F.email) && !EMAIL_RE.test(val(F.email))) add(F.email, "সঠিক ই-মেইল ঠিকানা লিখুন (যেমন: name@mail.com)।");
+
+    if (val(F.presThana).length < 2) add(F.presThana, "বর্তমান ঠিকানার থানা লিখুন।");
+    if (val(F.presDist).length < 2) add(F.presDist, "বর্তমান ঠিকানার জেলা লিখুন।");
+    if (!/^\d{4}$/.test(digitsOnly(val(F.presPost)))) add(F.presPost, "৪ ডিজিটের পোস্ট কোড লিখুন।");
+    if (val(F.permThana).length < 2) add(F.permThana, "স্থায়ী ঠিকানার থানা লিখুন।");
+    if (val(F.permDist).length < 2) add(F.permDist, "স্থায়ী ঠিকানার জেলা লিখুন।");
+    if (!/^\d{4}$/.test(digitsOnly(val(F.permPost)))) add(F.permPost, "৪ ডিজিটের পোস্ট কোড লিখুন।");
+
+    if (val(F.job).length < 2) add(F.job, "আপনার পেশা লিখুন।");
+    if (val(F.edu).length < 2) add(F.edu, "শিক্ষাগত যোগ্যতা লিখুন।");
+
+    var jt = checkedValue("joinType");
+    if (!jt) add($('input[name="joinType"]', form), "আপনি কীভাবে যুক্ত হতে চান তা নির্বাচন করুন।");
+    else if (jt === "অন্যান্য" && val(F.joinOtherText).length < 2) add(F.joinOtherText, "সদস্যপদের ধরনটি লিখুন।");
+    if (val(F.purpose).length < 10) add(F.purpose, "সদস্য হওয়ার উদ্দেশ্য সংক্ষেপে লিখুন (কমপক্ষে ১০ অক্ষর)।");
+
+    if (val(F.emName).length < 2) add(F.emName, "জরুরি যোগাযোগের নাম লিখুন।");
+    if (val(F.emRel).length < 2) add(F.emRel, "সম্পর্ক লিখুন (যেমন: পিতা / ভাই)।");
+    if (phoneValue().length < 11) errs.push({ wrap: grid.closest(".pf-field"), msg: "১২ ঘরের বক্সে ১১ ডিজিটের মোবাইল নম্বর লিখুন।", focus: boxes[Math.min(phoneValue().length, 11)] || boxes[0] });
+    else if (!PHONE_RE.test(phoneValue())) errs.push({ wrap: grid.closest(".pf-field"), msg: "নম্বরটি ০১৩… থেকে ০১৯… দিয়ে শুরু হতে হবে।", focus: boxes[0] });
+    if (val(F.emAddr).length < 3) add(F.emAddr, "জরুরি যোগাযোগের ঠিকানা লিখুন।");
+
+    if (!F.declTruth.checked || !F.declTerms.checked) {
+      errs.push({ wrap: $("#pfDeclBox"), msg: "জমা দেওয়ার আগে উভয় ঘোষণায় টিক দিন।", focus: !F.declTruth.checked ? F.declTruth : F.declTerms });
+    }
+    if (!hasSign) errs.push({ wrap: signField, msg: "স্বাক্ষর আবশ্যক — সাদা বক্সে আঙুল দিয়ে স্বাক্ষর করুন।", focus: null });
+    if (!val(F.date)) errs.push({ wrap: wrapOf(F.date), msg: "তারিখ লিখুন।", focus: F.date });
+
+    return errs;
+  }
+
+  function clearErrors() {
+    $$("[data-error]", form).forEach(function (n) { n.textContent = ""; });
+    $$(".pf-has-error", form).forEach(function (n) { n.classList.remove("pf-has-error"); });
+  }
+
+  function renderErrors(errs) {
+    clearErrors();
+    var seen = [];
+    errs.forEach(function (e) {
+      if (!e.wrap || seen.indexOf(e.wrap) !== -1) return;
+      seen.push(e.wrap);
+      e.wrap.classList.add("pf-has-error");
+      var node = e.wrap.querySelector("[data-error]");
+      if (node) node.textContent = e.msg;
+      if (e.wrap === signField && signBox) signBox.classList.add("pf-has-error");
+      if (e.wrap.contains(grid)) grid.classList.add("pf-has-error");
+    });
+    var first = errs[0];
+    if (!first) return;
+    var w = first.wrap, target = first.focus;
+    if (w) { w.classList.add("pf-shake"); setTimeout(function () { w.classList.remove("pf-shake"); }, 430); }
+    if (target && target.focus) target.focus({ preventScroll: true });
+    var el = w || target;
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 120, behavior: "smooth" });
+  }
+
+  /* ════════════════════════════════════════════════════════════════
+     A4 PDF — ক্যানভাসে আঁকা "সদস্য আবেদনপত্র" (স্বাক্ষরসহ)
+     ════════════════════════════════════════════════════════════════ */
+  var SHEET = { W: 1190, H: 1684 };              /* A4 @ 2px/pt */
+  var FD = '"Noto Serif Bengali", "Hind Siliguri", Georgia, serif';
+  var FB = '"Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif';
+  var C = {
+    paper: "#FFFFFF", ink: "#0e1b1a", ink2: "#33474a", muted: "#6b8085",
+    g900: "#053f36", g800: "#0b5d52", g700: "#0f766e", g100: "#d9f2ec", g50: "#eefaf6",
+    amber: "#e8a11c", amber2: "#f2b544", cream: "#f4fdfb", line: "#d5e3e0"
+  };
+
+  function rr(ctx, x, y, w, h, r) {
+    var rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+  function wrapLines(ctx, str, maxW) {
+    var words = String(str == null ? "" : str).split(/\s+/).filter(Boolean);
+    if (!words.length) return ["—"];
+    var lines = [], line = "";
+    words.forEach(function (w) {
+      var test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width <= maxW || !line) line = test;
+      else { lines.push(line); line = w; }
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+  function loadImg(src) {
+    return new Promise(function (res) {
+      var im = new Image();
+      im.onload = function () { res(im); };
+      im.onerror = function () { res(null); };
+      im.src = src;
+    });
+  }
+  function ensureFonts() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var need = ['700 46px "Noto Serif Bengali"', '600 23px "Noto Serif Bengali"', '500 23px "Hind Siliguri"', '600 22px "Hind Siliguri"', '500 19px "Hind Siliguri"', '600 19px "Hind Siliguri"'];
+    return Promise.all(need.map(function (f) { return document.fonts.load(f, "তাকওয়া টাচ ফাউন্ডেশন ১২৩ Aa"); })).catch(function () {});
+  }
+
+  function drawSheet(ctx, info, sig, logo, measure) {
+    var W = SHEET.W, H = SHEET.H, L = 80, R = W - 80, CW = R - L;
+    var draw = function (fn) { if (!measure) fn(); };
+    var text = function (str, x, y, font, color, align, spacing) {
+      draw(function () {
+        ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align || "left"; ctx.textBaseline = "alphabetic";
+        if (spacing && "letterSpacing" in ctx) ctx.letterSpacing = spacing;
+        ctx.fillText(str, x, y);
+        if (spacing && "letterSpacing" in ctx) ctx.letterSpacing = "0px";
+      });
+    };
+
+    /* ---------- লেটারহেড ---------- */
+    var HEAD = 198;
+    draw(function () {
+      ctx.fillStyle = C.paper; ctx.fillRect(0, 0, W, H);
+      var g = ctx.createLinearGradient(0, 0, W, HEAD);
+      g.addColorStop(0, "#053f36"); g.addColorStop(0.5, "#0b5d52"); g.addColorStop(1, "#0f766e");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, HEAD);
+      ctx.fillStyle = "rgba(255,255,255,.05)";
+      for (var yy = 14; yy < HEAD; yy += 26) for (var xx = 14; xx < W; xx += 26) ctx.fillRect(xx, yy, 2, 2);
+      ctx.strokeStyle = "rgba(242,181,68,.22)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(W - 84, -46, 212, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(W - 84, -46, 282, 0, Math.PI * 2); ctx.stroke();
+
+      if (logo) {
+        ctx.drawImage(logo, 38, 12, 170, 170);
+      } else {
+        rr(ctx, L, 46, 106, 106, 28); ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.fill();
+        text("✦", L + 53, 120, "700 52px " + FD, C.amber2, "center");
+      }
+
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      ctx.font = "700 47px " + FD; ctx.fillStyle = C.cream;
+      ctx.fillText("তাকওয়া টাচ ফাউন্ডেশন", 214, 110);
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "3.5px";
+      ctx.font = "700 19px " + FB; ctx.fillStyle = C.amber2;
+      ctx.fillText("TAQWA TOUCH FOUNDATION", 216, 148);
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+      ctx.font = "500 22px " + FB; ctx.fillStyle = "rgba(244,253,251,.85)";
+      ctx.fillText("তাকওয়ার ছোঁয়ায়, বদলে যাক জীবন ও সমাজ", 216, 185);
+
+      ctx.textAlign = "right";
+      ctx.font = "700 36px " + FD; ctx.fillStyle = C.cream;
+      ctx.fillText("সদস্য আবেদনপত্র", R, 118);
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "2.5px";
+      ctx.font = "600 18px " + FB; ctx.fillStyle = "#f6dcae";
+      ctx.fillText("সদস্যতা · ২০২৬", R, 155);
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+
+      var rg = ctx.createLinearGradient(L, 0, R, 0);
+      rg.addColorStop(0, C.amber); rg.addColorStop(1, "rgba(232,161,28,.2)");
+      ctx.fillStyle = rg; ctx.fillRect(0, HEAD, W, 5);
+    });
+
+    /* ---------- আবেদন নম্বর / তারিখ ---------- */
+    var y = HEAD + 62;
+    text("আবেদন নম্বর: " + info.appNo, L, y, "600 24px " + FB, C.g800);
+    text("তারিখ: " + (info.date || "—"), R, y, "600 24px " + FB, C.g800, "right");
+    draw(function () {
+      ctx.strokeStyle = C.line; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(L, y + 24); ctx.lineTo(R, y + 24); ctx.stroke();
+    });
+    y += 38;
+
+    /* ---------- সেকশন ব্যাজ ---------- */
+    function pill(title) {
+      y += 16;
+      var h = 38;
+      draw(function () {
+        ctx.font = "600 22px " + FB;
+        var w = ctx.measureText(title).width + 48;
+        rr(ctx, L, y, w, h, h / 2); ctx.fillStyle = C.g900; ctx.fill();
+        ctx.fillStyle = "#ffffff"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillText(title, L + 24, y + h / 2 + 1.5);
+        var lg = ctx.createLinearGradient(L + w + 18, 0, R, 0);
+        lg.addColorStop(0, "#b9cfcc"); lg.addColorStop(1, "rgba(185,207,204,0)");
+        ctx.strokeStyle = lg; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(L + w + 18, y + h / 2); ctx.lineTo(R, y + h / 2); ctx.stroke();
+        ctx.textBaseline = "alphabetic";
+      });
+      y += h + 4;
+    }
+
+    function row(cells, linesList) {
+      var maxLines = Math.max.apply(null, [1].concat(linesList.map(function (l) { return l.length; })));
+      var h = Math.max(44, 14 + maxLines * 30);
+      draw(function () {
+        cells.forEach(function (cell, i) {
+          ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+          ctx.font = "500 19px " + FB; ctx.fillStyle = C.muted;
+          ctx.fillText(cell.label, cell.x, y + 28);
+          ctx.font = "600 22px " + FB; ctx.fillStyle = C.ink;
+          linesList[i].forEach(function (ln, k) { ctx.fillText(ln, cell.valueX, y + 28 + k * 30); });
+          ctx.strokeStyle = C.line; ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.moveTo(cell.x, y + h - 6); ctx.lineTo(cell.x + cell.totalW, y + h - 6); ctx.stroke();
+        });
+      });
+      y += h;
+    }
+    var VF = "600 22px " + FB;
+    function one(label, value, opts) {
+      opts = opts || {};
+      var labelW = 408, valueX = L + labelW;
+      ctx.font = VF;
+      var lines = wrapLines(ctx, value || "—", R - valueX);
+      if (opts.maxLines && lines.length > opts.maxLines) {
+        lines = lines.slice(0, opts.maxLines);
+        lines[lines.length - 1] += "…";
+      }
+      row([{ label: label, x: L, valueX: valueX, totalW: CW }], [lines]);
+    }
+    function two(l1, v1, l2, v2) {
+      var colW = (CW - 44) / 2, x1 = L, x2 = L + colW + 44, labelW = 198;
+      ctx.font = VF;
+      row([
+        { label: l1, x: x1, valueX: x1 + labelW, totalW: colW },
+        { label: l2, x: x2, valueX: x2 + labelW, totalW: colW }
+      ], [wrapLines(ctx, v1 || "—", colW - labelW), wrapLines(ctx, v2 || "—", colW - labelW)]);
+    }
+
+    pill("ব্যক্তিগত তথ্যাবলী");
+    one("পূর্ণ নাম", info.fullName);
+    two("পিতার নাম", info.fatherName, "মাতার নাম", info.motherName);
+    two("জন্ম তারিখ", info.dob, "লিঙ্গ", info.gender);
+    one("জাতীয় পরিচয়পত্র নং / জন্ম নিবন্ধন নং", info.nid);
+    two("মোবাইল নম্বর", info.mobile, "বিকল্প মোবাইল নম্বর", info.altMobile);
+    one("ই-মেইল", info.email);
+
+    pill("ঠিকানা");
+    one("বর্তমান ঠিকানা", "থানা: " + info.presThana + "  ·  জেলা: " + info.presDist + "  ·  পোস্ট কোড: " + info.presPost);
+    one("স্থায়ী ঠিকানা", "থানা: " + info.permThana + "  ·  জেলা: " + info.permDist + "  ·  পোস্ট কোড: " + info.permPost);
+
+    pill("অন্যান্য তথ্যাবলী");
+    two("পেশা", info.job, "রক্তের গ্রুপ", info.blood);
+    one("শিক্ষাগত যোগ্যতা", info.edu);
+    one("যুক্ত হওয়ার ধরন", info.joinType);
+    one("সদস্য হওয়ার উদ্দেশ্য", info.purpose, { maxLines: 5 });
+
+    pill("জরুরি যোগাযোগ");
+    two("যোগাযোগের নাম", info.emName, "সম্পর্ক", info.emRel);
+    one("মোবাইল নম্বর", info.emPhone);
+    one("ঠিকানা", info.emAddr);
+
+    pill("ঘোষণা");
+    function decl(str) {
+      var font = "500 21px " + FB;
+      ctx.font = font;
+      var lines = wrapLines(ctx, str, CW - 56);
+      var h = Math.max(36, 8 + lines.length * 30);
+      draw(function () {
+        rr(ctx, L, y + 2, 25, 25, 6); ctx.fillStyle = C.g800; ctx.fill();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.beginPath(); ctx.moveTo(L + 6, y + 14.5); ctx.lineTo(L + 11.5, y + 20); ctx.lineTo(L + 19, y + 9.5); ctx.stroke();
+        ctx.font = font; ctx.fillStyle = C.ink; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+        lines.forEach(function (ln, k) { ctx.fillText(ln, L + 44, y + 22 + k * 30); });
+      });
+      y += h;
+    }
+    decl("আমি এই মর্মে ঘোষণা করছি যে, উপরোক্ত তথ্যাবলী সঠিক ও সত্য।");
+    decl("ফাউন্ডেশনের নীতিমালা ও শর্তাবলী মেনে চলতে সম্মত আছি।");
+
+    /* ---------- তারিখ ও স্বাক্ষর ---------- */
+    y += 14;
+    var sigW = 420, sigH = 142, sigX = R - sigW, sigY = y;
+    draw(function () {
+      ctx.font = "500 19px " + FB; ctx.fillStyle = C.muted; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      ctx.fillText("তারিখ", L, sigY + 96);
+      ctx.font = "600 23px " + FB; ctx.fillStyle = C.ink;
+      ctx.fillText(info.date || "—", L + 74, sigY + 96);
+      ctx.strokeStyle = C.line; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(L, sigY + 114); ctx.lineTo(L + 330, sigY + 114); ctx.stroke();
+
+      rr(ctx, sigX, sigY, sigW, sigH, 14); ctx.fillStyle = "#ffffff"; ctx.fill();
+      ctx.strokeStyle = C.line; ctx.lineWidth = 1.4; ctx.stroke();
+
+      ctx.font = "600 20px " + FB; ctx.fillStyle = C.muted; ctx.textAlign = "center";
+      ctx.fillText("আবেদনকারীর স্বাক্ষর", sigX + sigW / 2, sigY + sigH + 30);
+      ctx.textAlign = "left";
+
+      if (sig && sig.canvas && sig.bounds) {
+        var b = sig.bounds, padX = 22, padY = 18;
+        var ratio = Math.min((sigW - padX * 2) / b.w, (sigH - padY * 2) / b.h, 1.1);
+        var dw = b.w * ratio, dh = b.h * ratio;
+        ctx.drawImage(sig.canvas, b.x, b.y, b.w, b.h, sigX + (sigW - dw) / 2, sigY + (sigH - dh) / 2, dw, dh);
+      }
+    });
+    return sigY + sigH + 40;
+  }
+
+  function drawFooter(ctx, info) {
+    var W = SHEET.W, H = SHEET.H, L = 80, R = W - 80;
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(L, H - 78); ctx.lineTo(R, H - 78); ctx.stroke();
+    ctx.font = "500 17px " + FB; ctx.fillStyle = C.muted; ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "left";
+    ctx.fillText("তাকওয়া টাচ ফাউন্ডেশন · গোলাপনগর, ভেড়ামারা, কুষ্টিয়া · ০১৬০৭-২১৫৪২১", L, H - 46);
+    ctx.textAlign = "right";
+    ctx.fillText("আবেদন নম্বর: " + info.appNo + "  ·  পৃষ্ঠা ১/১", R, H - 46);
+    ctx.textAlign = "left";
+  }
+
+  /* ---------- ছোট PDF রাইটার (JPEG → এক পাতার A4 PDF) ---------- */
+  function dataUrlToBytes(url) {
+    var b64 = url.split(",")[1], bin = atob(b64), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function jpegToPdf(jpeg, imgW, imgH) {
+    var PW = 595.28, PH = 841.89, enc = new TextEncoder(), parts = [], offsets = [], len = 0;
+    var push = function (d) { var b = typeof d === "string" ? enc.encode(d) : d; parts.push(b); len += b.length; };
+    var obj = function (n, w) { offsets[n] = len; push(n + " 0 obj\n"); w(); push("endobj\n"); };
+    push("%PDF-1.4\n"); push("%\u00E2\u00E3\u00CF\u00D3\n");
+    obj(1, function () { push("<< /Type /Catalog /Pages 2 0 R >>\n"); });
+    obj(2, function () { push("<< /Type /Pages /Kids [3 0 R] /Count 1 >>\n"); });
+    obj(3, function () { push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PW + " " + PH + "] /Resources << /XObject << /Im0 4 0 R >> /ProcSet [/PDF /ImageC] >> /Contents 5 0 R >>\n"); });
+    obj(4, function () {
+      push("<< /Type /XObject /Subtype /Image /Width " + imgW + " /Height " + imgH + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpeg.length + " >>\nstream\n");
+      push(jpeg); push("\nendstream\n");
+    });
+    var content = "q " + PW + " 0 0 " + PH + " 0 0 cm /Im0 Do Q\n";
+    obj(5, function () { push("<< /Length " + enc.encode(content).length + " >>\nstream\n"); push(content); push("endstream\n"); });
+    var xref = len, table = "xref\n0 6\n0000000000 65535 f \n";
+    for (var i = 1; i <= 5; i++) table += ("0000000000" + offsets[i]).slice(-10) + " 00000 n \n";
+    push(table);
+    push("trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF\n");
+    return new Blob(parts, { type: "application/pdf" });
+  }
+
+  function buildPdf(info) {
+    return ensureFonts().then(function () {
+      return loadImg("assets/logo.png");
+    }).then(function (logo) {
+      var cv = document.createElement("canvas");
+      cv.width = SHEET.W; cv.height = SHEET.H;
+      var ctx = cv.getContext("2d");
+      var sig = signSource();
+      var needed = drawSheet(ctx, info, sig, logo, true);
+      var scale = Math.min(1, (SHEET.H - 118) / needed);
+      ctx.fillStyle = C.paper; ctx.fillRect(0, 0, SHEET.W, SHEET.H);
+      ctx.save();
+      ctx.translate((SHEET.W - SHEET.W * scale) / 2, 0);
+      ctx.scale(scale, scale);
+      drawSheet(ctx, info, sig, logo, false);
+      ctx.restore();
+      drawFooter(ctx, info);
+      var preview = cv.toDataURL("image/jpeg", 0.84);
+      var jpeg = dataUrlToBytes(cv.toDataURL("image/jpeg", 0.95));
+      var blob = jpegToPdf(jpeg, SHEET.W, SHEET.H);
+      var name = "TaqwaTouch-Abedon-" + info.appNo + ".pdf";
+      return { blob: blob, file: new File([blob], name, { type: "application/pdf" }), name: name, preview: preview };
+    });
+  }
+
+  /* ═══════════ সাবমিশন, সফলতা ও শেয়ার ═══════════ */
+  var body = $("#pfBody"), success = $("#pfSuccess");
+  var summaryEl = $("#pfSummary"), appNoEl = $("#pfAppNo");
+  var statusEl = $("#pfPdfStatus"), prevWrap = $("#pfPdfPreviewWrap"), prevImg = $("#pfPdfPreview");
+  var pdfNameEl = $("#pfPdfName"), dlBtn = $("#pfDownload"), waBtn = $("#pfWhatsApp"), openBtn = $("#pfOpenPdf");
+  var submitBtn = $("#pfSubmit");
+  var pdf = { url: null, file: null, name: "", blob: null };
+  var currentInfo = null;
+
+  function appInfo(appNo) {
+    return {
+      appNo: appNo,
+      date: val(F.date),
+      fullName: val(F.fullName), fatherName: val(F.father), motherName: val(F.mother),
+      dob: toBn(val(F.dobD)) + "/" + toBn(val(F.dobM)) + "/" + toBn(val(F.dobY)),
+      gender: checkedValue("gender"),
+      nid: toBn(digitsOnly(val(F.nid))),
+      mobile: toBn(digitsOnly(val(F.mobile))),
+      altMobile: val(F.altMobile) ? toBn(digitsOnly(val(F.altMobile))) : "",
+      email: val(F.email),
+      presThana: val(F.presThana), presDist: val(F.presDist), presPost: toBn(digitsOnly(val(F.presPost))),
+      permThana: val(F.permThana), permDist: val(F.permDist), permPost: toBn(digitsOnly(val(F.permPost))),
+      job: val(F.job), blood: val(F.blood), edu: val(F.edu),
+      joinType: checkedValue("joinType") === "অন্যান্য" ? val(F.joinOtherText) : checkedValue("joinType"),
+      purpose: val(F.purpose),
+      emName: val(F.emName), emRel: val(F.emRel), emPhone: toBn(phoneValue()), emAddr: val(F.emAddr)
+    };
+  }
+
+  function summaryRows() {
+    var addr = [val(F.presThana), val(F.presDist), digitsOnly(val(F.presPost))].filter(Boolean).join(", ");
+    return [
+      ["আবেদনকারীর নাম", val(F.fullName)],
+      ["পিতা ও মাতার নাম", val(F.father) + " / " + val(F.mother)],
+      ["মোবাইল নম্বর", toBn(digitsOnly(val(F.mobile)))],
+      ["ই-মেইল", val(F.email) || "—"],
+      ["বর্তমান ঠিকানা", addr + " (পোস্ট কোড: " + toBn(digitsOnly(val(F.presPost))) + ")"],
+      ["সদস্যপদের ধরন", checkedValue("joinType") === "অন্যান্য" ? val(F.joinOtherText) : checkedValue("joinType")],
+      ["পেশা ও শিক্ষা", val(F.job) + " · " + val(F.edu)],
+      ["জরুরি যোগাযোগ", val(F.emName) + " (" + val(F.emRel) + ") · " + toBn(phoneValue())],
+      ["রক্তের গ্রুপ", val(F.blood) || "—"],
+      ["তারিখ", val(F.date)]
+    ];
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/[<>&]/g, function (c) { return { "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]; }); }
+
+  function resetPdf() {
+    if (pdf.url) { try { URL.revokeObjectURL(pdf.url); } catch (e) {} }
+    pdf = { url: null, file: null, name: "", blob: null };
+    if (prevWrap) prevWrap.hidden = true;
+    if (prevImg) prevImg.removeAttribute("src");
+    if (pdfNameEl) pdfNameEl.textContent = "—";
+    if (statusEl) { statusEl.className = "pf-pdf__status"; statusEl.textContent = "আপনার তথ্যসহ PDF তৈরি হচ্ছে…"; }
+    [dlBtn, waBtn, openBtn].forEach(function (b) { if (b) b.disabled = true; });
+  }
+
+  function downloadPdf() {
+    if (!pdf.url) { toast("PDF এখনো তৈরি হয়নি"); return; }
+    var a = document.createElement("a");
+    a.href = pdf.url; a.download = pdf.name; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function fallbackShare() {
+    var win = window.open(WA_GROUP, "_blank", "noopener");
+    downloadPdf();
+    toast(win ? "PDF ডাউনলোড হয়েছে — WhatsApp গ্রুপে ফাইলটি অ্যাটাচ করে পাঠান" : "PDF ডাউনলোড হয়েছে — WhatsApp গ্রুপ খুলে ফাইলটি অ্যাটাচ করুন");
+  }
+  function shareWhatsApp() {
+    if (!pdf.file) { toast("PDF এখনো তৈরি হয়নি"); return; }
+    var data = {
+      files: [pdf.file],
+      title: "সদস্য আবেদনপত্র — তাকওয়া টাচ ফাউন্ডেশন",
+      text: "তাকওয়া টাচ ফাউন্ডেশন — সদস্য আবেদনপত্র" + (currentInfo ? " (" + currentInfo.appNo + ")" : "")
+    };
+    var canShare = false;
+    try { canShare = !!(navigator.canShare && navigator.share && navigator.canShare(data)); } catch (e) { canShare = false; }
+    if (canShare) {
+      navigator.share(data).then(function () { toast("শেয়ার শিট থেকে WhatsApp ও গ্রুপ বেছে নিন"); })
+        .catch(function (err) { if (err && err.name === "AbortError") return; fallbackShare(); });
+    } else { fallbackShare(); }
+  }
+
+  function preparePdf(info) {
+    statusEl.className = "pf-pdf__status is-loading";
+    statusEl.textContent = "আপনার তথ্যসহ স্বাক্ষরসহ PDF তৈরি হচ্ছে…";
+    buildPdf(info).then(function (res) {
+      pdf = { blob: res.blob, file: res.file, name: res.name, url: URL.createObjectURL(res.blob) };
+      prevImg.src = res.preview; prevWrap.hidden = false;
+      pdfNameEl.textContent = res.name;
+      var kb = Math.max(1, Math.round(res.blob.size / 1024));
+      statusEl.className = "pf-pdf__status is-done";
+      statusEl.textContent = "PDF তৈরি হয়েছে · A4 · স্বাক্ষরসহ · " + toBn(kb) + " KB";
+      [dlBtn, waBtn, openBtn].forEach(function (b) { if (b) b.disabled = false; });
+    }).catch(function (err) {
+      statusEl.className = "pf-pdf__status is-error";
+      statusEl.textContent = "PDF তৈরি করা যায়নি — অনুগ্রহ করে আবার চেষ্টা করুন।";
+      if (window.console) console.error(err);
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var errs = collectErrors();
+    renderErrors(errs);
+    if (errs.length) { toast("অনুগ্রহ করে " + toBn(errs.length) + "টি ঘর দেখে নিন"); return; }
+    var original = submitBtn.innerHTML;
+    submitBtn.disabled = true; submitBtn.textContent = "পাঠানো হচ্ছে…";
+    setTimeout(function () {
+      submitBtn.disabled = false; submitBtn.innerHTML = original;
+      var appNo = "TTF-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 8999);
+      currentInfo = appInfo(appNo);
+      summaryEl.innerHTML = summaryRows().map(function (r) {
+        return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+      }).join("");
+      appNoEl.textContent = appNo;
+      resetPdf();
+      body.hidden = true; success.hidden = false;
+      window.scrollTo({ top: form.getBoundingClientRect().top + window.pageYOffset - 100, behavior: "smooth" });
+      toast("আবেদন জমা হয়েছে — জাযাকাল্লাহু খাইরান");
+      preparePdf(currentInfo);
+    }, 550);
+  });
+
+  if (dlBtn) dlBtn.addEventListener("click", downloadPdf);
+  if (waBtn) waBtn.addEventListener("click", shareWhatsApp);
+  if (openBtn) openBtn.addEventListener("click", function () { if (pdf.url) window.open(pdf.url, "_blank", "noopener"); });
+  if (prevImg) prevImg.addEventListener("click", function () { if (pdf.url) window.open(pdf.url, "_blank", "noopener"); });
+
+  /* ═══════════ রিসেট / নতুন আবেদন ═══════════ */
+  function resetForm() {
+    form.reset();
+    clearErrors();
+    setPhoneValue("");
+    boxes.forEach(function (b) { b.classList.remove("is-filled"); });
+    clearSign();
+    if (F.date) F.date.value = todayBn();
+    if (F.joinOtherText) F.joinOtherText.hidden = true;
+    if (F.purpose && countEl) countEl.textContent = "০";
+  }
+  var resetBtn = $("#pfReset");
+  if (resetBtn) resetBtn.addEventListener("click", function () {
+    if (!window.confirm("ফরমের সব লেখা ও স্বাক্ষর মুছে ফেলতে চান?")) return;
+    resetForm();
+    toast("ফরম খালি করা হয়েছে");
+  });
+  var newBtn = $("#pfNew");
+  if (newBtn) newBtn.addEventListener("click", function () {
+    resetForm(); resetPdf();
+    success.hidden = true; body.hidden = false;
+    window.scrollTo({ top: form.getBoundingClientRect().top + window.pageYOffset - 100, behavior: "smooth" });
+  });
 })();
 </script>
 </body>
