@@ -1163,8 +1163,8 @@ footer ul{list-style:none; padding:0; margin:0; display:grid; gap:9px}
             <button type="button" class="btn btn-ghost" id="pfNew">নতুন আবেদন</button>
           </div>
           <p class="pf-success__note">
-            মোবাইলে <strong>“WhatsApp-এ পাঠান”</strong> চাপলে শেয়ার শিট খুলবে — সেখান থেকে WhatsApp ও গ্রুপ বেছে নিলেই স্বাক্ষরসহ PDF সরাসরি চ্যাটে চলে যাবে।
-            কম্পিউটারে ফাইলটি ডাউনলোড হয়ে <a href="https://chat.whatsapp.com/CMWGPVYlagJIDrzR6nwug0?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" rel="noopener">WhatsApp গ্রুপ</a> খুলে যাবে — সেখানে PDFটি অ্যাটাচ করে পাঠান।
+            <strong>“WhatsApp-এ পাঠান”</strong> চাপলে মোবাইলে সরাসরি WhatsApp খুলবে — স্বাক্ষরসহ PDF তখনই অ্যাটাচ করা থাকবে, শুধু চ্যাট/গ্রুপটি বেছে নিয়ে পাঠান।
+            কম্পিউটারে ফাইলটি ডাউনলোড হয়ে <a href="https://chat.whatsapp.com/CMWGPVYlagJIDrzR6nwug0?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" rel="noopener">WhatsApp গ্রুপ</a> খুলবে — সেখানে PDFটি অ্যাটাচ করে পাঠান।
           </p>
         </div>
       </form>
@@ -2275,24 +2275,56 @@ footer ul{list-style:none; padding:0; margin:0; display:grid; gap:9px}
     a.href = pdf.url; a.download = pdf.name; a.rel = "noopener";
     document.body.appendChild(a); a.click(); a.remove();
   }
-  function fallbackShare() {
-    var win = window.open(WA_GROUP, "_blank", "noopener");
-    downloadPdf();
-    toast(win ? "PDF ডাউনলোড হয়েছে — WhatsApp গ্রুপে ফাইলটি অ্যাটাচ করে পাঠান" : "PDF ডাউনলোড হয়েছে — WhatsApp গ্রুপ খুলে ফাইলটি অ্যাটাচ করুন");
+  /* ---------- WhatsApp: সরাসরি intent / native share (ব্রাউজার ট্যাব ছাড়া) ---------- */
+  var UA = navigator.userAgent || "";
+  var IS_ANDROID = /Android/i.test(UA);
+  var IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  function waText() {
+    return "তাকওয়া টাচ ফাউন্ডেশন — সদস্য আবেদনপত্র" + (currentInfo ? " (" + currentInfo.appNo + ")" : "") + "\n" + WA_GROUP;
   }
+  function whatsappAppUrl() {
+    var text = encodeURIComponent(waText());
+    if (IS_ANDROID) {
+      /* Android intent — সরাসরি WhatsApp অ্যাপে (ব্রাউজার ট্যাব খোলে না) */
+      return "intent://send?text=" + text + "#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=" + encodeURIComponent(WA_GROUP) + ";end";
+    }
+    return "whatsapp://send?text=" + text;   /* iOS */
+  }
+  function openWhatsAppApp() {
+    if (!IS_ANDROID && !IS_IOS) return false;
+    window.location.href = whatsappAppUrl();
+    return true;
+  }
+
   function shareWhatsApp() {
     if (!pdf.file) { toast("PDF এখনো তৈরি হয়নি"); return; }
-    var data = {
-      files: [pdf.file],
-      title: "সদস্য আবেদনপত্র — তাকওয়া টাচ ফাউন্ডেশন",
-      text: "তাকওয়া টাচ ফাউন্ডেশন — সদস্য আবেদনপত্র" + (currentInfo ? " (" + currentInfo.appNo + ")" : "")
-    };
-    var canShare = false;
-    try { canShare = !!(navigator.canShare && navigator.share && navigator.canShare(data)); } catch (e) { canShare = false; }
-    if (canShare) {
-      navigator.share(data).then(function () { toast("শেয়ার শিট থেকে WhatsApp ও গ্রুপ বেছে নিন"); })
-        .catch(function (err) { if (err && err.name === "AbortError") return; fallbackShare(); });
-    } else { fallbackShare(); }
+
+    /* ১) ফাইল-শেয়ার ইনটেন্ট (Android ACTION_SEND / iOS share sheet):
+          PDF অ্যাটাচ করা অবস্থায় সরাসরি WhatsApp খোলে — শুধু চ্যাট/গ্রুপ বেছে নিতে হয় */
+    var data = { files: [pdf.file], title: "সদস্য আবেদনপত্র — তাকওয়া টাচ ফাউন্ডেশন", text: waText() };
+    var canFiles = false;
+    try { canFiles = !!(navigator.canShare && navigator.share && navigator.canShare(data)); } catch (e) { canFiles = false; }
+    if (canFiles) {
+      navigator.share(data).then(function () {
+        toast("WhatsApp খুলেছে — চ্যাট/গ্রুপ বেছে নিয়ে পাঠান");
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        downloadPdf();
+        if (!openWhatsAppApp()) window.open(WA_GROUP, "_blank", "noopener");
+      });
+      return;
+    }
+
+    /* ২) ফাইল-শেয়ার সাপোর্ট না থাকলে: PDF ডাউনলোড + সরাসরি WhatsApp অ্যাপ ইনটেন্ট */
+    downloadPdf();
+    if (openWhatsAppApp()) {
+      toast("WhatsApp খুলছে — ডাউনলোড হওয়া PDFটি চ্যাটে অ্যাটাচ করে পাঠান");
+      return;
+    }
+    /* ৩) ডেস্কটপ: গ্রুপ লিংক + ডাউনলোড করা ফাইল */
+    var win = window.open(WA_GROUP, "_blank", "noopener");
+    toast(win ? "PDF ডাউনলোড হয়েছে — WhatsApp গ্রুপে ফাইলটি অ্যাটাচ করে পাঠান" : "PDF ডাউনলোড হয়েছে — WhatsApp গ্রুপ খুলে ফাইলটি অ্যাটাচ করুন");
   }
 
   function preparePdf(info) {
